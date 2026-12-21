@@ -16,7 +16,7 @@ Las flags permiten introducir argumentos a un programa de consola.
 
 Por ejemplo,
 
-pipit -listen ":8080" -nodes "127.0.0.1:9001,127.0.0.1:9002"
+pipit -listen ":8080" -nodes "127.0.0.1:8081,127.0.0.1:8082"
 
 Estos parametros le dice a pipit en que dirección levantar el servidor del balanceador y que nodos tiene que escuchar
 */
@@ -28,7 +28,7 @@ var (
 
 func main() {
 	flag.StringVar(&listenFlag, "listen", ":8080", "dirección donde escucha el balanceador")
-	flag.StringVar(&nodesFlag, "nodes", "127.0.0.1:9001,127.0.0.1:9002", "direcciones de los nodos, separadas por coma")
+	flag.StringVar(&nodesFlag, "nodes", "127.0.0.1:8081,127.0.0.1:8082", "direcciones de los nodos, separadas por coma")
 	flag.Parse()
 
 	bk := broker.New()
